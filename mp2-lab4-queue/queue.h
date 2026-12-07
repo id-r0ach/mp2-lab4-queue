@@ -1,4 +1,6 @@
 #pragma once
+#include <iostream>
+#include <algorithm>
 template <typename T>
 class Queue {
 	int max_size, size, head, tail;
@@ -57,10 +59,10 @@ public:
 	}
 
 	bool is_empty() const noexcept { return !size; }
-	bool is_fuul() const noexcept { return size == max_size; }
+	bool is_full() const noexcept { return size == max_size; }
 
 	void push(const T& elem) {
-		if (is_fuul()) {
+		if (is_full()) {
 			throw "Error";
 		}
 		if (tail == max_size - 1) {
@@ -81,6 +83,14 @@ public:
 		head++;
 		size--;
 		return res;
+	}
+
+	friend std::ostream& operator<<(std::ostream& os, const Queue& q) {
+		int s = std::min(10, q.size);
+		for (int i = 0; i < s; i++) {
+			os << i + 1 << ") " << q.arr[(q.head + i) % q.max_size] << std::endl;
+		}
+		return os;
 	}
 };
 
