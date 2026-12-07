@@ -1,17 +1,17 @@
 #pragma once
 template <typename T>
-class queue {
+class Queue {
 	int max_size, size, head, tail;
 	T *arr = nullptr;
 public:
-	queue(int _max_size = 10) : max_size(_max_size) {
+	Queue(int _max_size = 10) : max_size(_max_size) {
 		if (max_size < 0) { throw "Error"; }
 		arr = new T[max_size];
 		tail = -1;
 		head = 0;
 		size = 0;
 	}
-	~queue() {
+	~Queue() {
 		if (arr != nullptr) {
 			delete[] arr;
 		}
@@ -19,7 +19,7 @@ public:
 		head = 0;
 		tail = -1;
 	}
-	queue(const queue& q) {
+	Queue(const Queue& q) {
 		size = q.size;
 		max_size = q.max_size;
 		head = 0;
@@ -30,7 +30,7 @@ public:
 		}
 
 	}
-	queue& operator=(const queue& q) {
+	Queue& operator=(const Queue& q) {
 		if (this != &q) {
 			T* temp = new T[q.max_size];
 			for (int i = 0; i < q.size; i++) {
