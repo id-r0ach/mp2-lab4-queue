@@ -3,5 +3,6 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="mp2-lab4-queue.vcxproj" />
+  <Project Path="../Tests/Tests.vcxproj" Id="44b3e559-a966-48cb-82fb-da52e9ec2b23" />
+  <Project Path="mp2-lab4-queue.vcxproj" Id="fac4deee-4ff4-4e55-9154-9c34c2172f66" />
 </Solution>

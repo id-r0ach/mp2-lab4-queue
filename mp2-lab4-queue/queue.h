@@ -92,5 +92,7 @@ public:
 		}
 		return os;
 	}
+
+	int get_size() { return size; }
 };
 
