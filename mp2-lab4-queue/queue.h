@@ -93,6 +93,8 @@ public:
 		return os;
 	}
 
-	int get_size() { return size; }
+	int get_size() const noexcept { return size; }
+	int get_head() const noexcept { return head; }
+	int get_tail() const noexcept { return tail; }
 };
 
