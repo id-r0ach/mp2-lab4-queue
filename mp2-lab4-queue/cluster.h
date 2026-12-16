@@ -22,7 +22,7 @@ public:
 		init_cluster();
 	}
 
-	void delete_task() {
+	bool delete_task() {
 		if (id_task.size() != 0) {
 			int idx = rand() % id_task.size();
 			unsigned int del_t = id_task[idx];
@@ -41,7 +41,9 @@ public:
 				}
 				*/
 			}
+			return true;
 		}
+		return false;
 	}
 
 	bool search_free_nodes(const Task& new_task) {
