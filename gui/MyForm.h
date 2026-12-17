@@ -35,6 +35,10 @@ namespace CppWinForm1 {
 		/// </summary>
 		~MyForm()
 		{
+			if (timer1)
+			{
+				timer1->Stop();
+			}
 			delete queue;
 			delete cluster;
 			delete gen;
