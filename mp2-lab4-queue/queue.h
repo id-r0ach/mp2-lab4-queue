@@ -7,7 +7,7 @@ class Queue {
 	T *arr = nullptr;
 public:
 	Queue(int _max_size = 10) : max_size(_max_size) {
-		if (max_size < 0) { throw "Error"; }
+		if (max_size <= 0) { throw "Error"; }
 		arr = new T[max_size];
 		tail = -1;
 		head = 0;
@@ -82,7 +82,17 @@ public:
 		}
 		head++;
 		size--;
+		if (size == 0) {
+			head = 0;
+			tail = -1;
+		}
+
 		return res;
+	}
+
+	T get_element_at(int index) const {
+		if (index < 0 || index >= size) throw "error";
+		return arr[(head + index) % max_size];
 	}
 
 	friend std::ostream& operator<<(std::ostream& os, const Queue& q) {
